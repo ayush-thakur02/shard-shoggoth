@@ -1,0 +1,28 @@
+[package]
+name = "shardstore"
+version = "0.1.0"
+edition = "2021"
+description = "Sharded checkpoint format with mmap reads, CRC32C, and atomic writes"
+license = "MIT"
+readme = "README.md"
+keywords = ["checkpoint", "mmap", "storage", "training"]
+categories = ["filesystem", "algorithms"]
+
+[lib]
+name = "shardstore"
+path = "src/lib.rs"
+
+[[bin]]
+name = "shardstore"
+path = "src/main.rs"
+
+[[bin]]
+name = "bench"
+path = "benches/bench.rs"
+
+[dependencies]
+memmap2 = "0.9"
+
+[profile.release]
+opt-level = 3
+lto = "thin"

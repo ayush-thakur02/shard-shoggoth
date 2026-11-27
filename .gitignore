@@ -1,0 +1,6 @@
+/target/
+**/*.rs.bk
+*.f32
+results/
+.DS_Store
+.env

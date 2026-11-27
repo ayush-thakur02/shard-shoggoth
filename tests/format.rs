@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 //! Index serialization tests.
 
-use shardstore::format::{read_index, write_index, Index, TensorEntry};
+use shard_shoggoth::format::{read_index, write_index, Index, TensorEntry};
 
 fn sample_index() -> Index {
     Index {

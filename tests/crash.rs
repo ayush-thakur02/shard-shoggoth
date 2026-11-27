@@ -3,9 +3,9 @@
 
 use std::time::{SystemTime, UNIX_EPOCH};
 
-use shardstore::planner::TensorSpec;
-use shardstore::reader::Checkpoint;
-use shardstore::writer::write_checkpoint;
+use shard_shoggoth::planner::TensorSpec;
+use shard_shoggoth::reader::Checkpoint;
+use shard_shoggoth::writer::write_checkpoint;
 
 fn path() -> std::path::PathBuf {
     let nanos = SystemTime::now()
@@ -13,7 +13,7 @@ fn path() -> std::path::PathBuf {
         .map(|duration| duration.as_nanos())
         .unwrap_or(0);
     std::env::temp_dir()
-        .join(format!("shardstore-crash-{nanos}"))
+        .join(format!("shard-shoggoth-crash-{nanos}"))
         .join("model.index")
 }
 

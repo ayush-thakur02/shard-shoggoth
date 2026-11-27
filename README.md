@@ -1,4 +1,4 @@
-# shardstore
+# shard-shoggoth
 
 A small sharded checkpoint format and toolkit in Rust with CRC32C checksums, generation-
 scoped shard files, atomic index replacement, and memory-mapped reads.

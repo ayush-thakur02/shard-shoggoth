@@ -6,10 +6,10 @@ use std::fs::File;
 use std::io::Write;
 use std::path::Path;
 
-use shardstore::planner::TensorSpec;
-use shardstore::reader::Checkpoint;
-use shardstore::writer::write_checkpoint;
-use shardstore::Result;
+use shard_shoggoth::planner::TensorSpec;
+use shard_shoggoth::reader::Checkpoint;
+use shard_shoggoth::writer::write_checkpoint;
+use shard_shoggoth::Result;
 
 fn main() {
     if let Err(error) = run() {
@@ -34,7 +34,7 @@ fn run() -> Result<()> {
             print_usage();
             Ok(())
         }
-        other => Err(shardstore::Error::input(format!(
+        other => Err(shard_shoggoth::Error::input(format!(
             "unknown command {other:?}; run with --help"
         ))),
     }
@@ -43,12 +43,12 @@ fn run() -> Result<()> {
 fn demo(options: &HashMap<String, String>) -> Result<()> {
     let path = options
         .get("--index")
-        .ok_or_else(|| shardstore::Error::input("--index PATH is required"))?;
+        .ok_or_else(|| shard_shoggoth::Error::input("--index PATH is required"))?;
     let max_shard_bytes = options
         .get("--max-shard-bytes")
         .map(|value| value.parse::<u64>())
         .transpose()
-        .map_err(|_| shardstore::Error::input("max-shard-bytes must be an integer"))?
+        .map_err(|_| shard_shoggoth::Error::input("max-shard-bytes must be an integer"))?
         .unwrap_or(2048);
     let mut embedding_data = Vec::new();
     let mut weight_data = Vec::new();
@@ -103,24 +103,24 @@ fn extract(options: &HashMap<String, String>) -> Result<()> {
     let checkpoint = open_checkpoint(options)?;
     let name = options
         .get("--tensor")
-        .ok_or_else(|| shardstore::Error::input("--tensor NAME is required"))?;
+        .ok_or_else(|| shard_shoggoth::Error::input("--tensor NAME is required"))?;
     let output = options
         .get("--out")
-        .ok_or_else(|| shardstore::Error::input("--out PATH is required"))?;
+        .ok_or_else(|| shard_shoggoth::Error::input("--out PATH is required"))?;
     let tensor = checkpoint
         .tensor(name)?
-        .ok_or_else(|| shardstore::Error::input(format!("tensor {name:?} not found")))?;
+        .ok_or_else(|| shard_shoggoth::Error::input(format!("tensor {name:?} not found")))?;
     let file = File::create(Path::new(output.as_str()))
-        .map_err(|error| shardstore::Error::Io(error.to_string()))?;
+        .map_err(|error| shard_shoggoth::Error::Io(error.to_string()))?;
     let mut writer = std::io::BufWriter::new(file);
     for value in &tensor.data {
         writer
             .write_all(&value.to_le_bytes())
-            .map_err(|error| shardstore::Error::Io(error.to_string()))?;
+            .map_err(|error| shard_shoggoth::Error::Io(error.to_string()))?;
     }
     writer
         .flush()
-        .map_err(|error| shardstore::Error::Io(error.to_string()))?;
+        .map_err(|error| shard_shoggoth::Error::Io(error.to_string()))?;
     println!(
         "tensor={name} shape={:?} values={} saved={output}",
         tensor.shape,
@@ -132,7 +132,7 @@ fn extract(options: &HashMap<String, String>) -> Result<()> {
 fn open_checkpoint(options: &HashMap<String, String>) -> Result<Checkpoint> {
     let value = options
         .get("--index")
-        .ok_or_else(|| shardstore::Error::input("--index PATH is required"))?;
+        .ok_or_else(|| shard_shoggoth::Error::input("--index PATH is required"))?;
     Checkpoint::open(Path::new(value.as_str()))
 }
 
@@ -153,10 +153,10 @@ fn parse_options(args: &[String]) -> HashMap<String, String> {
 fn print_usage() {
     println!(
         "\
-shardstore — sharded checkpoint format
+shard-shoggoth — sharded checkpoint format
 
 USAGE:
-  shardstore <command> [options]
+  shard-shoggoth <command> [options]
 
 COMMANDS:
   demo      Write a deterministic example checkpoint

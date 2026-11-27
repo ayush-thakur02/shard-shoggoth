@@ -1,4 +1,4 @@
-# shardstore format
+# shard-shoggoth format
 
 All integers are little-endian. All tensor payloads are little-endian IEEE-754 `f32`.
 

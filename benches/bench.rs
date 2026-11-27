@@ -4,9 +4,9 @@
 use std::hint::black_box;
 use std::time::Instant;
 
-use shardstore::planner::TensorSpec;
-use shardstore::reader::Checkpoint;
-use shardstore::writer::write_checkpoint;
+use shard_shoggoth::planner::TensorSpec;
+use shard_shoggoth::reader::Checkpoint;
+use shard_shoggoth::writer::write_checkpoint;
 
 fn main() {
     println!("operation,tensors,bytes,median_ms,p95_ms");
@@ -19,7 +19,7 @@ fn main() {
         tensors.push(TensorSpec::new(format!("t{tensor}"), shape, data).unwrap());
     }
     let index = std::env::temp_dir()
-        .join(format!("shardstore-bench-{}", std::process::id()))
+        .join(format!("shard-shoggoth-bench-{}", std::process::id()))
         .join("model.index");
     for (label, operation) in [("write", 0), ("read_verify", 1)] {
         let mut timings = Vec::new();

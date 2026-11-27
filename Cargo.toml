@@ -1,5 +1,5 @@
 [package]
-name = "shardstore"
+name = "shard-shoggoth"
 version = "0.1.0"
 edition = "2021"
 description = "Sharded checkpoint format with mmap reads, CRC32C, and atomic writes"
@@ -9,11 +9,11 @@ keywords = ["checkpoint", "mmap", "storage", "training"]
 categories = ["filesystem", "algorithms"]
 
 [lib]
-name = "shardstore"
+name = "shard_shoggoth"
 path = "src/lib.rs"
 
 [[bin]]
-name = "shardstore"
+name = "shard-shoggoth"
 path = "src/main.rs"
 
 [[bin]]
